@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Personal Webpage</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    /* ---------- GLOBAL ---------- */
+    :root { --accent-color: #4db8ff; }
+    body {
+        margin:0;
+        font-family:"Inter",sans-serif;
+        background:#121212;
+        color:#e6e6e6;
+        line-height:1.6;
+        font-size:16px;
+    }
+    header {
+        background:#1e1e1e;
+        padding:25px;
+        text-align:center;
+        font-size:2rem;
+        font-weight:600;
+    }
+    nav {
+        background:#181818;
+        padding:12px;
+        display:flex;
+        justify-content:center;
+        gap:24px;
+        flex-wrap:wrap;
+        border-bottom:1px solid #333;
+    }
+    nav a {
+        color:var(--accent-color);
+        text-decoration:none;
+        font-size:1.05rem;
+        transition:0.25s;
+    }
+    nav a:hover { color:#89d1ff; }
+    section {
+        padding:30px;
+        max-width:900px;
+        margin:auto;
+    }
+    h2 {
+        font-weight:600;
+        border-bottom:2px solid #2a2a2a;
+        padding-bottom:8px;
+        margin-bottom:18px;
+    }
+    .media { width:100%; max-width:650px; border-radius:10px; margin-top:10px; }
+    .gameBtn {
+        padding:18px 25px;
+        background:#272727;
+        border:1px solid var(--accent-color);
+        border-radius:8px;
+        color:white;
+        font-size:1.1rem;
+        cursor:pointer;
+        transition:0.25s;
+    }
+    .gameBtn:hover { background:#333; }
+
+    /* ---------- SPOTIFY SIDEBAR ---------- */
+    #spotifyBtn {
+        position:fixed;
+        top:20px;
+        right:20px;
+        background:var(--accent-color);
+        color:white;
+        padding:12px 18px;
+        border-radius:8px;
+        border:none;
+        cursor:pointer;
+        z-index:10000;
+        font-size:1rem;
+        box-shadow:0px 3px 10px rgba(0,0,0,0.4);
+        transition:0.2s;
+    }
+    #spotifyBtn:hover { opacity:0.85; }
+    #spotifyPanel {
+        position:fixed;
+        top:0;
+        right:0;
+        width:320px;
+        height:100%;
+        background:#0d0d0d;
+        padding:20px;
+        border-left:2px solid #222;
+        transform:translateX(100%);
+        transition:transform 0.3s ease;
+        z-index:9999;
+        overflow-y:auto;
+    }
+    #spotifyPanel.open { transform:translateX(0); }
+
+    /* ---------- CUSTOMIZATION PANEL ---------- */
+    #customBtn {
+        position:fixed;
+        top:20px;
+        right:80px;
+        background:var(--accent-color);
+        color:white;
+        padding:10px 15px;
+        border:none;
+        border-radius:8px;
+        cursor:pointer;
+        z-index:10001;
+        box-shadow:0 2px 10px rgba(0,0,0,0.5);
+        transition:0.2s;
+    }
+    #customBtn:hover { opacity:0.85; }
+    #customPanel {
+        position:fixed;
+        top:60px;
+        right:20px;
+        width:280px;
+        background:#1e1e1e;
+        padding:15px;
+        border-radius:10px;
+        display:none;
+        z-index:10001;
+        color:white;
+        box-shadow:0 4px 15px rgba(0,0,0,0.5);
+    }
+</style>
+</head>
+
+<body>
+
+<header>My Personal Webpage</header>
+
+<nav>
+    <a href="#games">Games</a>
+    <a href="#videos">Videos</a>
+    <a href="#music">Music</a>
+    <a href="#spotify-section">Spotify</a>
+    <a href="#adblock">Ad Block Info</a>
+</nav>
+
+<!-- SPOTIFY SIDEBAR -->
+<button id="spotifyBtn">🎧 Spotify</button>
+<div id="spotifyPanel">
+    <h2>Spotify Playlists</h2>
+
+    <h3>🎵 Playlist 1</h3>
+    <iframe style="border-radius:12px"
+        src="https://open.spotify.com/embed/playlist/2fj67ivZ2Vcpdsdtxf5TZK?utm_source=generator"
+        width="100%" height="352" frameBorder="0" 
+        allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+    </iframe>
+
+    <h3>🎶 Playlist 2</h3>
+    <iframe style="border-radius:12px"
+        src="https://open.spotify.com/embed/playlist/56vx7xOI7aU960TFGfLW56?utm_source=generator"
+        width="100%" height="352" frameBorder="0" 
+        allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+    </iframe>
+</div>
+
+<!-- CUSTOMIZATION PANEL -->
+<button id="customBtn">⚙️ Customize</button>
+<div id="customPanel">
+    <h3 style="margin-top:0;">Customize</h3>
+
+    <label for="themeColor">Theme Color:</label>
+    <input type="color" id="themeColor" value="#4db8ff" style="width:100%;margin-bottom:10px;">
+
+    <label for="bgSelect">Background:</label>
+    <select id="bgSelect" style="width:100%;margin-bottom:10px;">
+        <option value="#121212">Dark</option>
+        <option value="#ffffff">Light</option>
+        <option value="url('https://i.imgur.com/yourimage.jpg')">Custom Image</option>
+    </select>
+
+    <label for="fontSize">Font Size:</label>
+    <input type="range" id="fontSize" min="12" max="24" value="16" style="width:100%;">
+</div>
+
+<!-- GAMES -->
+<section id="games">
+<h2>🎮 Mini Game</h2>
+<p>Click the button as fast as possible.</p>
+<button class="gameBtn" id="clickBtn">Click Me!</button>
+<p>You clicked: <span id="clickCount">0</span> times.</p>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+<h2>📺 Video Section</h2>
+<iframe class="media" height="340"
+    src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+    frameborder="0"
+    allowfullscreen>
+</iframe>
+</section>
+
+<!-- MUSIC -->
+<section id="music">
+<h2>🎵 Local Music Player</h2>
+<audio controls class="media">
+    <source src="your-music-file.mp3" type="audio/mpeg">
+</audio>
+<p>Drop an MP3 file named <code>your-music-file.mp3</code> into your website folder.</p>
+</section>
+
+<!-- SPOTIFY SECTION ON PAGE -->
+<section id="spotify-section">
+<h2>🎶 Spotify Playlists</h2>
+
+<h3>Playlist 1</h3>
+<iframe style="border-radius:12px; margin-bottom:20px;"
+    src="https://open.spotify.com/embed/playlist/2fj67ivZ2Vcpdsdtxf5TZK?utm_source=generator"
+    width="100%" height="352" frameBorder="0" 
+    allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    loading="lazy">
+</iframe>
+
+<h3>Playlist 2</h3>
+<iframe style="border-radius:12px;"
+    src="https://open.spotify.com/embed/playlist/56vx7xOI7aU960TFGfLW56?utm_source=generator"
+    width="100%" height="352" frameBorder="0" 
+    allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    loading="lazy">
+</iframe>
+</section>
+
+<!-- ADBLOCK -->
+<section id="adblock">
+<h2>🚫 Ad Block Information</h2>
+<p>Websites cannot include true ad-blockers, but here are recommended browser extensions:</p>
+<ul>
+    <li>uBlock Origin</li>
+    <li>AdGuard</li>
+</ul>
+</section>
+
+<!-- JAVASCRIPT -->
+<script>
+(() => {
+    // ---------- GAME ----------
+    let count=0;
+    document.getElementById("clickBtn").onclick=()=>{count++;document.getElementById("clickCount").textContent=count;};
+
+    // ---------- SPOTIFY SIDEBAR ----------
+    const spotifyBtn=document.getElementById("spotifyBtn");
+    const spotifyPanel=document.getElementById("spotifyPanel");
+    spotifyBtn.addEventListener("click",()=>{spotifyPanel.classList.toggle("open");});
+
+    // ---------- CUSTOMIZATION PANEL ----------
+    const customBtn=document.getElementById("customBtn");
+    const customPanel=document.getElementById("customPanel");
+    const themeColor=document.getElementById("themeColor");
+    const bgSelect=document.getElementById("bgSelect");
+    const fontSize=document.getElementById("fontSize");
+
+    // Load saved settings
+    const savedColor=localStorage.getItem("themeColor");
+    const savedBg=localStorage.getItem("bgSelect");
+    const savedFont=localStorage.getItem("fontSize");
+    if(savedColor) document.documentElement.style.setProperty('--accent-color',savedColor);
+    if(savedBg) document.body.style.background=savedBg;
+    if(savedFont) document.body.style.fontSize=savedFont+"px";
+
+    // Toggle panel
+    customBtn.addEventListener("click",()=>{customPanel.style.display=(customPanel.style.display==="block")?"none":"block";});
+
+    // Update settings
+    themeColor.addEventListener("input",e=>{document.documentElement.style.setProperty('--accent-color',e.target.value);localStorage.setItem("themeColor",e.target.value);});
+    bgSelect.addEventListener("change",e=>{document.body.style.background=e.target.value;localStorage.setItem("bgSelect",e.target.value);});
+    fontSize.addEventListener("input",e=>{document.body.style.fontSize=e.target.value+"px";localStorage.setItem("fontSize",e.target.value);});
+})();
+</script>
+
+</body>
+</html>
